@@ -5,10 +5,13 @@
 
 import { MODULE_ID, translationKey } from "./constants.js";
 import { reportError } from "./logger.js";
+import { closeSpellBooks } from "./systems/dnd5e/spell-book.js";
 
 const VIEWER_PARAM = "externalActorViewer";
 const VIEWER_CLASS = `${MODULE_ID}-active`;
 const SHEET_CLASS = `${MODULE_ID}-sheet`;
+// Swipe recognizes "mobile-" in a class name as a window with its own responsive layout.
+const MOBILE_SHEET_CLASS = `${MODULE_ID}-mobile-sheet`;
 const DISPLAY_WARNING_CLASS = `${MODULE_ID}-display-warning`;
 let viewerSheet = null;
 let restoreDisplayWarnings = null;
@@ -126,6 +129,7 @@ function focusSheet(app) {
   if (app !== viewerSheet) return;
   const element = app.element?.classList ? app.element : app.element?.[0];
   element.classList.add(SHEET_CLASS);
+  if (game.modules?.get("swipe-vtt")?.active) element.classList.add(MOBILE_SHEET_CLASS);
   document.body.classList.add(VIEWER_CLASS);
   restoreDisplayWarnings ??= watchDisplayWarnings();
 }
@@ -154,6 +158,7 @@ function leaveViewer(app) {
   viewerSheet = null;
   const element = app.element?.classList ? app.element : app.element?.[0];
   element?.classList.remove(SHEET_CLASS);
+  element?.classList.remove(MOBILE_SHEET_CLASS);
   document.body.classList.remove(VIEWER_CLASS);
   restoreDisplayWarnings?.();
   restoreDisplayWarnings = null;
@@ -168,8 +173,21 @@ async function checkAccess(actor) {
   if (!viewerSheet || viewerSheet.document !== actor) return;
   if (game.actors.get(actor.id) === actor && canView(actor)) return;
   const sheet = viewerSheet;
+  // Swipe can open its own drawer when the player gains ownership.
+  try {
+    const drawer = globalThis.SwipeVTT?.MobileSheetDrawer;
+    if (
+      drawer &&
+      document.querySelector(".mobile-sheet-carousel .carousel-avatar.selected")?.dataset.actorId === actor.id
+    ) {
+      drawer.close?.(actor.id);
+      drawer.destroyInstance?.();
+    }
+  } catch (error) {
+    reportError("Closing Swipe character drawer", error, { notify: false });
+  }
   leaveViewer(sheet);
-  await sheet.close();
+  await Promise.all([sheet.close({ submit: false }), closeSpellBooks(actor)]);
   ui.notifications.warn(translationKey("Viewer.Unavailable"), { localize: true });
 }
 
@@ -224,6 +242,13 @@ function shareSheet(actor) {
   const note = document.createElement("p");
   note.textContent = game.i18n.localize(translationKey("Viewer.Hint"));
   content.append(label, note);
+  if (game.modules?.get("swipe-vtt")?.active && !actor.getFlag("swipe-vtt", "disableMobileSheet")) {
+    const hint = document.createElement("p");
+    hint.textContent = game.i18n.format(translationKey("Viewer.SwipeHint"), {
+      action: game.i18n.localize("SWIPE_VTT.Sheets.DisableMobileSheet"),
+    });
+    content.append(hint);
+  }
 
   const dialog = new foundry.applications.api.DialogV2({
     window: { title: translationKey("Viewer.Share"), icon: "fa-solid fa-link" },
@@ -261,6 +286,34 @@ function shareSheet(actor) {
 }
 
 /**
+ * Share the same actions between ApplicationV2 and legacy sheets such as PF2e.
+ * @param {object} app
+ * @returns {object[]}
+ */
+function sheetControls(app) {
+  const actor = app.document;
+  if (!actor || game.actors.get(actor.id) !== actor) return [];
+  const controls = [];
+  if (game.user.isGM) {
+    controls.push({
+      action: `${MODULE_ID}-share`,
+      label: translationKey("Viewer.Share"),
+      icon: "fa-solid fa-link",
+      onClick: () => shareSheet(actor),
+    });
+  }
+  if (!viewerSheet) {
+    controls.push({
+      action: `${MODULE_ID}-open`,
+      label: translationKey("Viewer.Open"),
+      icon: "fa-solid fa-expand",
+      onClick: () => expandSheet(app),
+    });
+  }
+  return controls;
+}
+
+/**
  * Register the GM sharing controls and native sheet lifecycle listeners.
  */
 export function registerViewerHooks() {
@@ -272,25 +325,15 @@ export function registerViewerHooks() {
       onClick: (_event, entry) => shareSheet(game.actors.get(entry.dataset.entryId)),
     });
   });
-  Hooks.on("getHeaderControlsActorSheetV2", (app, controls) => {
-    const actor = app.document;
-    if (!actor || game.actors.get(actor.id) !== actor) return;
-    if (game.user.isGM) {
-      controls.push({
-        action: `${MODULE_ID}-share`,
-        label: translationKey("Viewer.Share"),
-        icon: "fa-solid fa-link",
-        onClick: () => shareSheet(actor),
-      });
-    }
-    if (!viewerSheet) {
-      controls.push({
-        action: `${MODULE_ID}-open`,
-        label: translationKey("Viewer.Open"),
-        icon: "fa-solid fa-expand",
-        onClick: () => expandSheet(app),
-      });
-    }
+  Hooks.on("getHeaderControlsActorSheetV2", (app, controls) => controls.push(...sheetControls(app)));
+  Hooks.on("getActorSheetHeaderButtons", (app, buttons) => {
+    const legacy = sheetControls(app).map(({ action, label, icon, onClick }) => ({
+      class: action,
+      label,
+      icon,
+      onclick: onClick,
+    }));
+    buttons.unshift(...legacy);
   });
   for (const name of ["ActorSheetV2", "ActorSheet"]) {
     Hooks.on(`render${name}`, focusSheet);

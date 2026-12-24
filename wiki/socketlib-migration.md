@@ -128,7 +128,7 @@ The extension `unregister(name)` removes only a registration still owned by that
 
 ## Runtime validation
 
-Run the following checks on the installed preview with two connected clients.
+Run the following checks on the installed module with two connected clients.
 
 1. Use a supported Foundry 14 build with GM and player clients. Confirm readiness and that both public `.compat` paths return the same active proxy.
 2. Exercise the built-in `getStatus` and a feature handler by name and callback reference. Confirm results, void results, and canonical caller identity on self and remote targets.

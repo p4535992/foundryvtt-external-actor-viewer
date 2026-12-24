@@ -1,6 +1,6 @@
 {
   "name": "external-actor-viewer",
-  "version": "14.0.0-alpha.1",
+  "version": "14.0.0",
   "description": "Share a direct link to a full-screen actor sheet in a running Foundry VTT 14 world. The player's permissions determine which actions are available.",
   "private": true,
   "type": "module",

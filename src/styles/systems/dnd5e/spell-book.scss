@@ -1,0 +1,31 @@
+@media (max-width: 740px) {
+    // Keep Spell Book's search, filters and save controls above the spell list.
+    body.system-dnd5e.#{$module-id}-active .spell-book.player-spell-book {
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        min-width: 0;
+        min-height: 0;
+        max-height: none;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr);
+
+        .spell-book-sidebar {
+            .sidebar-filter-section {
+                flex: none;
+                flex-direction: row;
+                overflow: auto;
+
+                > * {
+                    flex: 0 0 10rem;
+                    margin: 0;
+                }
+            }
+        }
+
+        .spell-tab-panel {
+            grid-column: 1;
+            grid-row: 3;
+        }
+    }
+}

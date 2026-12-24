@@ -6,6 +6,7 @@
       "Address": "Indirizzo del server",
       "Current": "Indirizzo del browser in uso",
       "Hint": "Chi riceve il link deve accedere a questo mondo. Assegna Osservatore per la consultazione o Proprietario per modificare la scheda e usare le capacità. Il link non assegna permessi.",
+      "SwipeHint": "Per evitare che Swipe sostituisca la scheda sul telefono, fai clic destro sul personaggio nell’elenco degli attori e scegli “{action}”. La scelta vale per tutti gli utenti di questo personaggio.",
       "Copy": "Copia link",
       "Copied": "Link alla scheda copiato.",
       "Unavailable": "Scheda non disponibile. Verifica con il GM il mondo e i permessi di accesso."

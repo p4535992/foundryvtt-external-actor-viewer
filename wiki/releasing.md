@@ -4,11 +4,11 @@ Use the [development setup](development.md#local-setup) and run `npm run check`.
 
 ## Local preview
 
-These commands build and verify the first alpha locally. They leave the source manifest unchanged and do not publish anything.
+These commands build and verify the stable 14.0.0 package locally. They leave the source manifest unchanged and do not publish anything.
 
 ```sh
-npm run release:prepare -- --tag 14.0.0-alpha.1 --repository p4535992/foundryvtt-external-actor-viewer
-npm run verify:package -- --artifacts artifacts --tag 14.0.0-alpha.1 --repository p4535992/foundryvtt-external-actor-viewer
+npm run release:prepare -- --tag 14.0.0 --repository p4535992/foundryvtt-external-actor-viewer
+npm run verify:package -- --artifacts artifacts --tag 14.0.0 --repository p4535992/foundryvtt-external-actor-viewer
 ```
 
 The installable files are `artifacts/module.json` and `artifacts/module.zip`. The archive contains a single `external-actor-viewer/` directory. Its manifest must match the standalone manifest byte for byte. Extract the archive under `Data/modules/` in a separate Foundry test installation for [runtime validation](verification.md).

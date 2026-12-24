@@ -1,6 +1,6 @@
 # External Actor Viewer
 
-Start with [local development](development.md) to build the Foundry 14 preview. The [project README](../README.md) describes the features available to players and GMs.
+Start with [local development](development.md) to build the Foundry 14 module. The [project README](../README.md) describes the features available to players and GMs.
 
 | Guide                                         | Purpose                                                  |
 | --------------------------------------------- | -------------------------------------------------------- |

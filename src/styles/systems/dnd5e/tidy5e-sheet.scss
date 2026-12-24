@@ -1,0 +1,30 @@
+@media (max-width: 740px) {
+    body.system-dnd5e.#{$module-id}-active .#{$module-id}-sheet.tidy5e-sheet.character {
+        .sheet-header {
+            overflow-x: auto;
+        }
+
+        .sheet-header-content {
+            min-width: 42rem;
+        }
+
+        .window-content .main-content {
+            flex-direction: column-reverse;
+
+            > .sidebar:not(.expanded) {
+                display: none;
+            }
+
+            > .sidebar.expanded {
+                flex: 0 0 25%;
+                min-height: 0;
+                max-width: none;
+            }
+
+            > .tidy-tab.active {
+                flex: 1;
+                min-height: 0;
+            }
+        }
+    }
+}

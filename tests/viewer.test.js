@@ -32,16 +32,24 @@ function setup(t, permission = 2) {
       this.rendered = true;
       hooks.get("renderActorSheetV2")(this);
     },
-    async close() {
+    async close(options) {
+      this.closeOptions = options;
       this.rendered = false;
       hooks.get("closeActorSheetV2")(this);
     },
   };
   actor.sheet = sheet;
-  const game = { user, view: "game", world: { id: worldId }, actors: new Map([[actorId, actor]]) };
+  const game = {
+    user,
+    view: "game",
+    system: { id: "dnd5e" },
+    world: { id: worldId },
+    actors: new Map([[actorId, actor]]),
+  };
   const location = new URL("https://example.test:3443/table/game?unrelated=123#chat");
   const globals = {
     game,
+    SwipeVTT: undefined,
     window: {
       location,
       history: {
@@ -51,7 +59,7 @@ function setup(t, permission = 2) {
       },
     },
     document: { body: { classList: classList(bodyClasses) }, getElementById: () => null },
-    foundry: { utils: { getRoute: (route) => `/table/${route}` } },
+    foundry: { applications: { instances: new Map() }, utils: { getRoute: (route) => `/table/${route}` } },
     ui: { notifications: { warn: (key) => warnings.push(key) } },
     Hooks: { on: hooks.set.bind(hooks), once: hooks.set.bind(hooks) },
   };
@@ -218,6 +226,50 @@ test("the sheet menu expands the current instance without reloading the game", (
   assert.equal(location.href, original);
 });
 
+test("only the full-screen sheet opts into Swipe's responsive window handling", async (t) => {
+  const { hooks, game, location, sheet, sheetClasses } = setup(t);
+  const marker = `${MODULE_ID}-mobile-sheet`;
+  game.modules = new Map([["swipe-vtt", { active: true }]]);
+  location.href = getViewerLink(actorId);
+  await hooks.get("ready")();
+  assert.ok(sheetClasses.has(marker));
+  const other = { element: { classList: { add: t.mock.fn() } } };
+  hooks.get("renderActorSheetV2")(other);
+  assert.equal(other.element.classList.add.mock.callCount(), 0);
+  await sheet.close();
+  assert.equal(sheetClasses.has(marker), false);
+
+  game.modules.get("swipe-vtt").active = false;
+  location.href = getViewerLink(actorId);
+  await hooks.get("ready")();
+  assert.equal(sheetClasses.has(marker), false);
+  await sheet.close();
+});
+
+test("legacy actor sheets support sharing, expanding and closing with their own header API", (t) => {
+  const { hooks, location, user, sheet, sheetClasses } = setup(t);
+  const original = location.href;
+  sheet.element = [sheet.element];
+  const buttons = [];
+  hooks.get("getActorSheetHeaderButtons")(sheet, buttons);
+  assert.deepEqual(
+    buttons.map((button) => button.class),
+    [`${MODULE_ID}-open`],
+  );
+  buttons[0].onclick();
+  assert.ok(sheetClasses.has(`${MODULE_ID}-sheet`));
+  assert.equal(requestedActorId(location, worldId), actorId);
+  hooks.get("closeActorSheet")(sheet);
+  assert.equal(sheetClasses.size, 0);
+  assert.equal(location.href, original);
+
+  user.isGM = true;
+  const gmButtons = [];
+  hooks.get("getActorSheetHeaderButtons")(sheet, gmButtons);
+  assert.equal(gmButtons[0].class, `${MODULE_ID}-share`);
+  assert.equal(typeof gmButtons[0].onclick, "function");
+});
+
 test("the viewer respects actor and system access checks without falling back to another actor", async (t) => {
   const { hooks, sheet, location, user, warnings } = setup(t, 0);
   location.href = getViewerLink(actorId);
@@ -234,6 +286,66 @@ test("the viewer respects actor and system access checks without falling back to
   assert.equal(sheet.rendered, false);
   assert.deepEqual(warnings, Array(3).fill(translationKey("Viewer.Unavailable")));
   assert.equal(location.search, "");
+});
+
+for (const sameActor of [true, false]) {
+  test(`revocation ${sameActor ? "removes the linked" : "keeps another"} character's Swipe drawer`, async (t) => {
+    const { hooks, actor, user, location } = setup(t, 3);
+    const drawer = {
+      close: t.mock.fn(),
+      destroyInstance: t.mock.fn(),
+    };
+    globalThis.document.querySelector = (selector) => {
+      assert.equal(selector, ".mobile-sheet-carousel .carousel-avatar.selected");
+      return { dataset: { actorId: sameActor ? actor.id : "other" } };
+    };
+    globalThis.SwipeVTT = { MobileSheetDrawer: drawer };
+    location.href = getViewerLink(actorId);
+    await hooks.get("ready")();
+    await hooks.get("updateActor")(actor);
+    assert.equal(drawer.close.mock.callCount(), 0);
+    assert.equal(drawer.destroyInstance.mock.callCount(), 0);
+    user.permission = 0;
+    await hooks.get("updateActor")(actor);
+    assert.equal(drawer.close.mock.callCount(), Number(sameActor));
+    assert.equal(drawer.destroyInstance.mock.callCount(), Number(sameActor));
+  });
+}
+
+test("PF2e revocation ignores windows with D&D 5e Spell Book classes", async (t) => {
+  const { hooks, actor, user, game, location, sheet } = setup(t, 3);
+  game.system.id = "pf2e";
+  const close = t.mock.fn();
+  globalThis.foundry.applications.instances.set("other", { actor, element: { matches: () => true }, close });
+  location.href = getViewerLink(actorId);
+  await hooks.get("ready")();
+  user.permission = 0;
+  await hooks.get("updateActor")(actor);
+  assert.equal(sheet.rendered, false);
+  assert.equal(close.mock.callCount(), 0);
+});
+
+test("revoking access closes only the viewed character's Spell Book windows", async (t) => {
+  const { hooks, actor, user, location } = setup(t, 3);
+  const closed = [];
+  function addWindow(id, owner, isBook) {
+    globalThis.foundry.applications.instances.set(id, {
+      actor: owner,
+      element: { matches: (selector) => isBook && selector === ".spell-book.player-spell-book" },
+      close: () => closed.push(id),
+    });
+  }
+  location.href = getViewerLink(actorId);
+  await hooks.get("ready")();
+  addWindow("book", actor, true);
+  addWindow("unrelated", actor, false);
+  addWindow("otherActor", { id: "other" }, true);
+  addWindow("secondBook", actor, true);
+  await hooks.get("updateActor")(actor);
+  assert.deepEqual(closed, []);
+  user.permission = 0;
+  await hooks.get("updateActor")(actor);
+  assert.deepEqual(closed, ["book", "secondBook"]);
 });
 
 for (const reason of ["closed", "revoked", "deleted"]) {
@@ -256,6 +368,7 @@ for (const reason of ["closed", "revoked", "deleted"]) {
       game.actors.delete(actorId);
       await hooks.get("deleteActor")(actor);
     }
+    if (reason !== "closed") assert.deepEqual(sheet.closeOptions, { submit: false });
     assert.equal(sheet.rendered, false);
     assert.equal(bodyClasses.size + sheetClasses.size, 0);
     assert.equal(location.search + location.hash, "?other=keep#chat");

@@ -2,7 +2,7 @@
   "id": "external-actor-viewer",
   "title": "External Actor Viewer",
   "description": "Share a direct link to a full-screen actor sheet in a running Foundry VTT 14 world. The player's permissions determine which actions are available.",
-  "version": "14.0.0-alpha.1",
+  "version": "14.0.0",
   "compatibility": {
     "minimum": "14",
     "maximum": "14"
@@ -33,13 +33,22 @@
   "persistentStorage": false,
   "relationships": {
     "systems": [],
-    "requires": []
+    "requires": [],
+    "recommends": [
+      {
+        "id": "ve-mobile",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.2.2"
+        }
+      }
+    ]
   },
   "socket": true,
   "library": false,
   "url": "https://github.com/p4535992/foundryvtt-external-actor-viewer",
-  "manifest": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/download/14.0.0-alpha.1/module.json",
-  "download": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/download/14.0.0-alpha.1/module.zip",
+  "manifest": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/latest/download/module.json",
+  "download": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/download/14.0.0/module.zip",
   "license": "https://github.com/p4535992/foundryvtt-external-actor-viewer/blob/main/LICENSE",
   "readme": "https://github.com/p4535992/foundryvtt-external-actor-viewer/blob/main/README.md",
   "bugs": "https://github.com/p4535992/foundryvtt-external-actor-viewer/issues",

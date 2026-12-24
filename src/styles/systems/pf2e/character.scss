@@ -1,0 +1,49 @@
+// PF2e 8 uses an ApplicationV1 character sheet with a fixed-width sidebar.
+body.system-pf2e.#{$module-id}-active .#{$module-id}-sheet.app.character {
+    display: flex;
+    flex-direction: column;
+
+    > .window-content {
+        flex: 1;
+        min-height: 0;
+    }
+
+    @media (max-width: 860px) {
+        form.crb-style {
+            grid:
+                "header" 4.625rem
+                "nav" auto
+                "content" max(22rem, 58dvh)
+                "sidebar" auto / minmax(0, 1fr);
+            overflow-y: auto;
+
+            > .char-header,
+            > .sheet-body {
+                overflow-x: auto;
+            }
+
+            > nav.sheet-navigation {
+                gap: 0.6rem;
+                height: auto;
+                padding: 0.5rem;
+                flex-wrap: wrap;
+                position: sticky;
+                top: 0;
+                z-index: 3;
+
+                .panel-title {
+                    display: none;
+                }
+            }
+
+            > .sheet-body .sheet-content {
+                min-width: 32rem;
+            }
+
+            > aside {
+                justify-self: center;
+                width: 14rem;
+            }
+        }
+    }
+}

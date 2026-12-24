@@ -1,0 +1,14 @@
+// VE Mobile normally hides native actor sheets with an unlayered !important rule.
+// Only the linked sheet takes over the phone or tablet until the viewer closes.
+@layer #{$module-id} {
+    body.#{$module-id}-active.ve-mobile-running {
+        > .ve-mobile-app {
+            display: none !important;
+        }
+
+        > .#{$module-id}-sheet {
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+    }
+}

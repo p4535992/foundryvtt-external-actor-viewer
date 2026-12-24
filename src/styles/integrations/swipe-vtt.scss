@@ -1,0 +1,30 @@
+@layer #{$module-id} {
+    // Swipe may still be loading when Foundry finishes rendering a linked sheet.
+    body.#{$module-id}-active.swipe-vtt-loading {
+        &::after {
+            display: none !important;
+        }
+
+        > .#{$module-id}-sheet.app {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    }
+
+    body.#{$module-id}-active.swipe-vtt {
+        // Swipe fits windows inside a one-pixel gutter. Keep the bottom tabs on screen.
+        > .#{$module-id}-mobile-sheet {
+            max-width: calc(100% - 2px) !important;
+            max-height: calc(100dvh - 2px) !important;
+        }
+
+        // Swipe can open a second sheet as soon as the player gains ownership.
+        > .mobile-sheet-drawer,
+        > .mobile-sheet-carousel,
+        > .mobile-button-stack,
+        > .swipe-vtt-quick-controls,
+        > .swipe-vtt-settings-button {
+            display: none !important;
+        }
+    }
+}

@@ -6,6 +6,7 @@
       "Address": "Server address",
       "Current": "Current browser address",
       "Hint": "The recipient signs in to this world. Set Observer for viewing or Owner for editing and using abilities. The link does not grant access.",
+      "SwipeHint": "To keep Swipe from replacing this sheet on phones, right-click the actor in the Actors directory and choose “{action}”. This applies to everyone using this character.",
       "Copy": "Copy link",
       "Copied": "Actor sheet link copied.",
       "Unavailable": "This sheet is unavailable. Check the world and your permissions with the GM."
