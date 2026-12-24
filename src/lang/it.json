@@ -1,0 +1,44 @@
+{
+  "external-actor-viewer": {
+    "Viewer": {
+      "Share": "Condividi scheda",
+      "Open": "Apri scheda a schermo intero",
+      "Address": "Indirizzo del server",
+      "Current": "Indirizzo del browser in uso",
+      "Hint": "Chi riceve il link deve accedere a questo mondo. Assegna Osservatore per la consultazione o Proprietario per modificare la scheda e usare le capacità. Il link non assegna permessi.",
+      "Copy": "Copia link",
+      "Copied": "Link alla scheda copiato.",
+      "Unavailable": "Scheda non disponibile. Verifica con il GM il mondo e i permessi di accesso."
+    },
+    "Settings": {
+      "ReportIssue": "Segnala un problema",
+      "Debug": {
+        "Name": "Abilita i log di debug",
+        "Hint": "Scrive messaggi aggiuntivi del modulo nella console di questo browser. L'impostazione globale di debug degli hook di Foundry resta invariata."
+      },
+      "Reset": {
+        "Name": "Ripristina valori predefiniti",
+        "Label": "Ripristina impostazioni predefinite",
+        "Confirm": "Ripristina impostazioni",
+        "Cancel": "Annulla",
+        "Prompt": "Ripristinare le impostazioni visibili del modulo? Le impostazioni del mondo riguardano tutti. Quelle personali si applicano al tuo utente o browser. Salva eventuali modifiche in sospeso prima di continuare."
+      }
+    },
+    "Application": {
+      "Title": "Impostazioni del modulo",
+      "Description": "Gestisci la diagnostica del modulo per il client in uso.",
+      "DebugLabel": "Log di debug",
+      "Enabled": "Attivi",
+      "Disabled": "Disattivati",
+      "EnableDebug": "Abilita i log di debug",
+      "DisableDebug": "Disabilita i log di debug",
+      "Note": "Impostazione salvata per questo client."
+    },
+    "Warnings": {
+      "LibWrapperFallback": "Il modulo usa la compatibilità di base con libWrapper. Abilita il modulo libWrapper per migliorare la compatibilità con gli altri moduli."
+    },
+    "Errors": {
+      "Operation": "Operazione «{operation}» non riuscita. Consulta la console del browser per i dettagli."
+    }
+  }
+}

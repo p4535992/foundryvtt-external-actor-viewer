@@ -1,7 +1,7 @@
 {
   "id": "external-actor-viewer",
   "title": "External Actor Viewer",
-  "description": "External Actor Viewer for Foundry VTT 14. This preview provides diagnostics only. Viewing actors from inactive worlds is still in development.",
+  "description": "Share a direct link to a full-screen actor sheet in a running Foundry VTT 14 world. The player's permissions determine which actions are available.",
   "version": "14.0.0-alpha.1",
   "compatibility": {
     "minimum": "14",
@@ -21,6 +21,11 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "lang/it.json"
     }
   ],
   "packs": [],

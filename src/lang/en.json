@@ -1,5 +1,15 @@
 {
   "external-actor-viewer": {
+    "Viewer": {
+      "Share": "Share actor sheet",
+      "Open": "Open full-screen sheet",
+      "Address": "Server address",
+      "Current": "Current browser address",
+      "Hint": "The recipient signs in to this world. Set Observer for viewing or Owner for editing and using abilities. The link does not grant access.",
+      "Copy": "Copy link",
+      "Copied": "Actor sheet link copied.",
+      "Unavailable": "This sheet is unavailable. Check the world and your permissions with the GM."
+    },
     "Settings": {
       "ReportIssue": "Report an issue",
       "Debug": {

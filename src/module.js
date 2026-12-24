@@ -5,5 +5,7 @@
 
 import "./styles/module.scss";
 import { registerHooks } from "./scripts/hooks/index.js";
+import { registerViewerHooks } from "./scripts/viewer.js";
 
 registerHooks();
+registerViewerHooks();

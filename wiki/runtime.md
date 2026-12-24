@@ -2,12 +2,21 @@
 
 The runtime is JavaScript ES modules targeting Foundry VTT 14. Foundry loads the generated `module.js` declared by the manifest. Vite bundles the runtime, compiles Sass, and prepares static resources. The settings application and native query service are ordinary module features; neither needs socketlib or an installed libWrapper module.
 
+## Native actor sheets
+
+The GM can share a world actor from the Actors directory or the sheet header. The dialog offers the current address and any distinct invitation addresses Foundry provides. It opens Foundry’s ownership editor on request. Only the viewer flag, world ID and actor ID are included in the query.
+
+After login, the `ready` hook checks the world ID and the current user's access to the actor and its sheet. It renders `actor.sheet` with the system's normal edit and action permissions. Existing players can expand the current sheet without reloading. The CSS hides the tabletop until the sheet closes. Actor updates and deletion trigger an access check. Closing the sheet removes the viewer parameters and restores the tabletop.
+
+The system and active modules handle activity dialogs, resource consumption and synchronization through the normal Foundry session. The viewer sends no actor data through the template's query service. The GM can disconnect if the world stays online and the chosen actions support that setup.
+
 ## Source layout
 
 | Path                                          | Responsibility                                                                                |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `src/module.json`                             | Package identity, compatibility, resource paths, and source version                           |
-| `src/module.js`                               | Stylesheet import and one call to register lifecycle hooks                                    |
+| `src/module.js`                               | Stylesheet import and registration of lifecycle and viewer hooks                              |
+| `src/scripts/viewer.js`                       | Link generation, GM sharing controls, access checks and sheet focus                           |
 | `src/scripts/constants.js`                    | Literal `MODULE_ID`, `MODULE_TITLE`, and `MODULE_VERSION`; derived paths and translation keys |
 | `src/scripts/hooks/`                          | Foundry `init`, `setup`, and `ready` handlers                                                 |
 | `src/scripts/api.js`                          | `ModuleApi`, readiness, status, and settings-window access                                    |
