@@ -1,0 +1,43 @@
+{
+  "id": "external-actor-viewer",
+  "title": "External Actor Viewer",
+  "description": "External Actor Viewer for Foundry VTT 14. This preview provides diagnostics only. Viewing actors from inactive worlds is still in development.",
+  "version": "14.0.0-alpha.1",
+  "compatibility": {
+    "minimum": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "p4535992",
+      "url": "https://github.com/p4535992"
+    }
+  ],
+  "esmodules": ["module.js"],
+  "scripts": [],
+  "styles": ["styles/module.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "packFolders": [],
+  "persistentStorage": false,
+  "relationships": {
+    "systems": [],
+    "requires": []
+  },
+  "socket": true,
+  "library": false,
+  "url": "https://github.com/p4535992/foundryvtt-external-actor-viewer",
+  "manifest": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/download/14.0.0-alpha.1/module.json",
+  "download": "https://github.com/p4535992/foundryvtt-external-actor-viewer/releases/download/14.0.0-alpha.1/module.zip",
+  "license": "https://github.com/p4535992/foundryvtt-external-actor-viewer/blob/main/LICENSE",
+  "readme": "https://github.com/p4535992/foundryvtt-external-actor-viewer/blob/main/README.md",
+  "bugs": "https://github.com/p4535992/foundryvtt-external-actor-viewer/issues",
+  "changelog": "https://github.com/p4535992/foundryvtt-external-actor-viewer/blob/main/CHANGELOG.md",
+  "media": []
+}

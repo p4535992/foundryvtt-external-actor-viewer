@@ -1,44 +1,27 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-title: "[BUG]"
+about: Report a problem with External Actor Viewer
+title: "[BUG] "
 labels: bug
-assignees: ''
-
 ---
 
-**Module Version:** v0.0.0
+## What happened?
 
-**Before open any issue**
+Describe what you expected and what you saw instead.
 
-1) Enable the module setting _"Enable debugging"_
-2) Click F12 go to the _console_ tab 
-3) make the test you want and replicate the error
-4) Go to the tab console open on point 2) and just right click and click 'Save as' and 'Save' or send a screenshot of the exception on the console.
-5) Attach the text file on the github issue with all the logs related tot he module, or send a screenshot of the messages on the console.
+## Steps to reproduce
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+1. Open a world with External Actor Viewer enabled.
+2. Describe the actions that trigger the problem.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Environment
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+- Foundry VTT version and build
+- External Actor Viewer version
+- Game system and version
+- Browser or desktop client
+- User role (GM or player)
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## Diagnostics
 
-**Browser:**
- - 
-
-**Foundry Version:** 
-
-**Game System:** 
-
-**Additional context**
-Add any other context (like other modules installed) about the problem here.
+If relevant, enable **Configure Settings → External Actor Viewer → Enable debug logging** and reproduce the problem. Include the relevant console messages or a screenshot. Remove private data before posting.
